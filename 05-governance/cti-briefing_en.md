@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](cti-briefing_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](cti-briefing_fr.md) | 🇬🇧 English Version
 
 # Threat Intelligence Briefing: Operation Silent Shadow
 

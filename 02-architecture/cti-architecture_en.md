@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](cti-architecture_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](cti-architecture_fr.md) | 🇬🇧 English Version
 
 # Threat Intelligence Architecture
 

@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](cti-architecture_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](cti-architecture_en.md) | 🇫🇷 Version Française
 
 # Architecture du Renseignement sur les Menaces
 

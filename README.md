@@ -1,4 +1,4 @@
-# Lab 6: Threat Intelligence (CTI) Pipeline
+﻿# Lab 6: Threat Intelligence (CTI) Pipeline
 
 🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
 

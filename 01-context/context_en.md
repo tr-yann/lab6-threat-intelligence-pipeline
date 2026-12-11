@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
 
 # Context: Threat Intelligence Pipeline
 
@@ -8,7 +8,7 @@ The company's Security Operations Center (SOC) is reactive. They see a firewall 
 ## Regulatory and Compliance Constraints
 - **NIST CSF 2.0**: ID.RA-01 (Vulnerabilities and threats are identified) and DE.AE-02 (Potentially adverse events are analyzed to understand attack targets).
 - **ISO 27001:2022 A.5.7**: Threat intelligence (Information relating to information security threats shall be collected and analyzed).
-- **NIS2**: Requires an understanding of the threat landscape for critical entities.
+- **NIS2**: Requires an understanding of the threat environment for critical entities.
 
 ## Success Criteria
 1. **Platform:** A working MISP instance running locally.

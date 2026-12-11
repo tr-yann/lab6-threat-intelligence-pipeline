@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](runbook_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](runbook_fr.md) | 🇬🇧 English Version
 
 # Operational Runbook: Threat Intelligence
 

@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
 
 # Contexte : Pipeline de Renseignement sur les Menaces
 

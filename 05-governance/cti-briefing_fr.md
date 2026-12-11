@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](cti-briefing_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](cti-briefing_en.md) | 🇫🇷 Version Française
 
 # Briefing de Renseignement : Opération Silent Shadow
 
