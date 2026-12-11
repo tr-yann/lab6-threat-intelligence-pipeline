@@ -13,3 +13,4 @@
 ## Residual Risks
 - The MISP API key is hardcoded in the Python script for lab purposes. In production, it must be stored in environment variables or a secrets manager.
 - The intelligence briefing is based on a mock scenario. Real CTI requires human analysts to verify sources and context.
+

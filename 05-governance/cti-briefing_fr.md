@@ -33,3 +33,4 @@ Si elle réussit, cette campagne pourrait entraîner :
 **Conseil (Stratégique) :**
 - Approuver le budget pour un filtrage email renforcé (application de DMARC).
 - Revoir le plan de réponse aux incidents face aux menaces de niveau étatique.
+

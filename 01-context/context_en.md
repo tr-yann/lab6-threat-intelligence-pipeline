@@ -14,3 +14,4 @@ The company's Security Operations Center (SOC) is reactive. They see a firewall 
 1. **Platform:** A working MISP instance running locally.
 2. **Automation:** A Python script that ingests a JSON file of threat data and formats it for MISP.
 3. **Actionable Output:** A markdown intelligence briefing that answers three questions: What is the threat? Why does it matter to us? What should we do about it?
+

@@ -13,3 +13,4 @@
 ## Risques Résiduels
 - La clé API MISP est codée en dur dans le script Python pour les besoins du lab. En production, elle doit être stockée dans des variables d'environnement ou un gestionnaire de secrets.
 - Le briefing de renseignement est basé sur un scénario fictif. Le CTI réel nécessite des analystes humains pour vérifier les sources et le contexte.
+

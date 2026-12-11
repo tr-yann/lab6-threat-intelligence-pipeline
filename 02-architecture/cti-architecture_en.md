@@ -21,3 +21,4 @@ Threat Intelligence is not just a list of bad IPs. It is a process. Our architec
 
 ### The Output (Briefing)
 - **Role:** Translating machine data into human decisions. The briefing tells the SOC what to block and tells the CISO what the business impact is.
+

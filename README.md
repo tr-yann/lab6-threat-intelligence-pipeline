@@ -14,7 +14,7 @@ An organization's SOC is overwhelmed by raw alerts but lacks context. They are r
 ## Repository Structure
 - `01-context/`: Business problem and scope.
 - `02-architecture/`: CTI architecture and the intelligence cycle.
-- `03-implementation/`: Docker Compose, Python ingester, and sample IOCs.
+- `03-put in placeation/`: Docker Compose, Python ingester, and sample IOCs.
 - `04-operations/`: Runbook for intelligence gathering and sharing.
 - `05-governance/`: Threat Intelligence Briefing template and example.
 
@@ -39,8 +39,9 @@ Le SOC d'une organisation est submergé par les alertes brutes mais manque de co
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
 - `02-architecture/` : Architecture CTI et cycle du renseignement.
-- `03-implementation/` : Docker Compose, ingéreur Python et IOCs d'exemple.
+- `03-put in placeation/` : Docker Compose, ingéreur Python et IOCs d'exemple.
 - `04-operations/` : Runbook pour la collecte et le partage de renseignements.
 - `05-governance/` : Modèle et exemple de Briefing de Renseignement sur les Menaces.
 
 </details>
+

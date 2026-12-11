@@ -14,3 +14,4 @@ Le Centre Opérationnel de Sécurité (SOC) de l'entreprise est réactif. Il voi
 1. **Plateforme :** Une instance MISP fonctionnelle tournant localement.
 2. **Automatisation :** Un script Python qui ingère un fichier JSON de données de menace et le formate pour MISP.
 3. **Livrable Actionnable :** Un briefing de renseignement en markdown qui répond à trois questions : Quelle est la menace ? Pourquoi cela nous concerne-t-il ? Que devons-nous faire ?
+
