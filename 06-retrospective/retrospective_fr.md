@@ -1,0 +1,15 @@
+[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+
+# Retour d'Expérience : Lab 6
+
+## Ce qui a bien fonctionné
+- **Cycle du Renseignement :** Structurer le lab autour du cycle du renseignement (Direction, Collecte, Traitement, Analyse, Diffusion) a prouvé que le CTI est un processus, pas seulement un outil.
+- **Automatisation API :** Écrire le script Python pour interagir avec l'API MISP a montré comment éliminer la saisie manuelle des données, qui est un goulot d'étranglement majeur dans les opérations SOC.
+
+## Ce que je ferais différemment
+- **Intégration STIX/TAXII :** Pour un environnement de production, j'utiliserais la bibliothèque Python `taxii2-client` pour tirer les flux directement depuis des serveurs STIX/TAXII au lieu de me fier à des fichiers JSON locaux.
+- **Intégration SIEM :** J'ajouterais un script qui extrait les IOCs ingérés de MISP et génère automatiquement des règles Wazuh (comme celles du Lab 3) pour bloquer le trafic.
+
+## Risques Résiduels
+- La clé API MISP est codée en dur dans le script Python pour les besoins du lab. En production, elle doit être stockée dans des variables d'environnement ou un gestionnaire de secrets.
+- Le briefing de renseignement est basé sur un scénario fictif. Le CTI réel nécessite des analystes humains pour vérifier les sources et le contexte.
