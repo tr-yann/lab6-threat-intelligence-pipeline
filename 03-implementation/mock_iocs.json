@@ -1,0 +1,23 @@
+{
+  "event_name": "Operation Silent Shadow",
+  "threat_actor": "APT-29 (Cozy Bear)",
+  "description": "A spearphishing campaign targeting financial institutions in Europe. The malware uses a known C2 server and a unique file hash.",
+  "date": "2026-12-11",
+  "iocs": [
+    {
+      "type": "ip-dst",
+      "value": "198.51.100.45",
+      "comment": "Command and Control (C2) server"
+    },
+    {
+      "type": "domain",
+      "value": "secure-finance-portal.com",
+      "comment": "Phishing domain mimicking a banking portal"
+    },
+    {
+      "type": "sha256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "comment": "Malicious payload hash"
+    }
+  ]
+}

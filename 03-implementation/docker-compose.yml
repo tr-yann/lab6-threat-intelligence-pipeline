@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  misp-redis:
+    image: redis:alpine
+    container_name: lab6-misp-redis
+    restart: always
+
+  misp-db:
+    image: mysql:8.0
+    container_name: lab6-misp-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: misp_root_password
+      MYSQL_DATABASE: misp
+      MYSQL_USER: misp
+      MYSQL_PASSWORD: misp_password
+    volumes:
+      - misp_db_data:/var/lib/mysql
+
+  misp:
+    image: coolacid/misp-docker:core-latest
+    container_name: lab6-misp
+    restart: always
+    depends_on:
+      - misp-db
+      - misp-redis
+    ports:
+      - "8081:80" # Accessing MISP on port 8081 to avoid conflict with Keycloak (8080)
+    environment:
+      MYSQL_HOST: misp-db
+      MYSQL_DATABASE: misp
+      MYSQL_USER: misp
+      MYSQL_PASSWORD: misp_password
+      REDIS_HOST: misp-redis
+
+volumes:
+  misp_db_data:
