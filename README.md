@@ -46,3 +46,5 @@ Le SOC d'une organisation est submergé par les alertes brutes mais manque de co
 </details>
 
 
+
+
