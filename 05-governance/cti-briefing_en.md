@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](cti-briefing_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](cti-briefing_fr.md) | English Version
 
 # Threat Intelligence Briefing: Operation Silent Shadow
 
@@ -33,4 +33,5 @@ If successful, this campaign could lead to:
 **Board (Strategic):**
 - Approve budget for enhanced email filtering (DMARC enforcement).
 - Review the incident response plan against nation-state level threats.
+
 

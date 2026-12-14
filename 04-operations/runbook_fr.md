@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](runbook_en.md) | 🇫🇷 Version Française
+﻿[Read in English](runbook_en.md) | Version Française
 
 # Runbook Opérationnel : Renseignement sur les Menaces
 
@@ -14,4 +14,5 @@
 ## 3. Maintenance des Outils
 - Les clés API MISP doivent être renouvelées tous les 90 jours.
 - La base de données MISP doit être sauvegardée chaque semaine.
+
 

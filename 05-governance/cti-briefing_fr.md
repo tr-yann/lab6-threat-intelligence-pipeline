@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](cti-briefing_en.md) | 🇫🇷 Version Française
+﻿[Read in English](cti-briefing_en.md) | Version Française
 
 # Briefing de Renseignement : Opération Silent Shadow
 
@@ -33,4 +33,5 @@ Si elle réussit, cette campagne pourrait entraîner :
 **Conseil (Stratégique) :**
 - Approuver le budget pour un filtrage email renforcé (application de DMARC).
 - Revoir le plan de réponse aux incidents face aux menaces de niveau étatique.
+
 

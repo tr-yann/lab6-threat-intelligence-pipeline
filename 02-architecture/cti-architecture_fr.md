@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](cti-architecture_en.md) | 🇫🇷 Version Française
+﻿[Read in English](cti-architecture_en.md) | Version Française
 
 # Architecture du Renseignement sur les Menaces
 
@@ -21,4 +21,5 @@ Le renseignement sur les menaces n'est pas seulement une liste de mauvaises IPs.
 
 ### Le Livrable (Briefing)
 - **Rôle :** Traduire les données machines en décisions humaines. Le briefing indique au SOC quoi bloquer et indique au CISO quel est l'impact métier.
+
 

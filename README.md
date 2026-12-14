@@ -1,6 +1,6 @@
 ﻿# Lab 6: Threat Intelligence (CTI) Pipeline
 
-🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+English Version (Scroll down for French Version)
 
 ## Business Problem
 An organization's SOC is overwhelmed by raw alerts but lacks context. They are reacting to attacks instead of anticipating them. The CISO requires a Threat Intelligence capability to collect Indicators of Compromise (IOCs), structure them using open standards (STIX/TAXII), and generate actionable intelligence briefings for the security team and the board.
@@ -21,7 +21,7 @@ An organization's SOC is overwhelmed by raw alerts but lacks context. They are r
 ---
 
 <details>
-<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+<summary><b>Cliquez ici pour lire la version française</b></summary>
 
 <br>
 
@@ -44,6 +44,7 @@ Le SOC d'une organisation est submergé par les alertes brutes mais manque de co
 - `05-governance/` : Modèle et exemple de Briefing de Renseignement sur les Menaces.
 
 </details>
+
 
 
 

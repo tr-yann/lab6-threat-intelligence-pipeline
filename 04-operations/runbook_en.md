@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](runbook_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](runbook_fr.md) | English Version
 
 # Operational Runbook: Threat Intelligence
 
@@ -14,4 +14,5 @@
 ## 3. Tool Maintenance
 - MISP API keys must be rotated every 90 days.
 - The MISP database must be backed up weekly.
+
 
