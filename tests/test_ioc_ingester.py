@@ -85,6 +85,7 @@ def test_create_misp_event_posts_private_event_with_tls_verification(tmp_path, m
     )
 
     assert event_id == "123"
+    assert captured["url"] == "https://misp.example.test/events/add"
     assert captured["verify"] is True
     assert captured["timeout"] == ioc_ingester.REQUEST_TIMEOUT
     assert captured["json"]["Event"]["distribution"] == "0"
