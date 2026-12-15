@@ -52,3 +52,85 @@ def test_rejects_malformed_ioc_values(ioc_type, value):
             "threat_actor": "Actor",
             "iocs": [{"type": ioc_type, "value": value}],
         })
+
+
+def test_create_misp_event_posts_private_event_with_tls_verification(tmp_path, monkeypatch):
+    import json
+    import ioc_ingester
+
+    ioc_file = tmp_path / "iocs.json"
+    ioc_file.write_text(json.dumps({
+        "event_name": "Local test",
+        "threat_actor": "Training actor",
+        "iocs": [{"type": "domain", "value": "example.test"}],
+    }), encoding="utf-8")
+    captured = {}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"Event": {"id": 123}}
+
+    def fake_post(url, **kwargs):
+        captured.update(url=url, **kwargs)
+        return FakeResponse()
+
+    monkeypatch.setattr(ioc_ingester.requests, "post", fake_post)
+    event_id = ioc_ingester.create_misp_event(
+        ioc_file,
+        misp_url="https://misp.example.test",
+        api_key="test-api-key",
+    )
+
+    assert event_id == "123"
+    assert captured["verify"] is True
+    assert captured["timeout"] == ioc_ingester.REQUEST_TIMEOUT
+    assert captured["json"]["Event"]["distribution"] == "0"
+
+
+@pytest.mark.parametrize("base_url", [
+    "http://misp.example.test",
+    "https://user:password@misp.example.test",
+])
+def test_rejects_non_loopback_http_and_embedded_misp_credentials(tmp_path, base_url):
+    import json
+    from ioc_ingester import create_misp_event
+
+    ioc_file = tmp_path / "iocs.json"
+    ioc_file.write_text(json.dumps({
+        "event_name": "Local test",
+        "threat_actor": "Training actor",
+        "iocs": [{"type": "domain", "value": "example.test"}],
+    }), encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        create_misp_event(ioc_file, misp_url=base_url, api_key="test-key")
+
+
+def test_rejects_misp_response_without_event_id(tmp_path, monkeypatch):
+    import json
+    import ioc_ingester
+
+    ioc_file = tmp_path / "iocs.json"
+    ioc_file.write_text(json.dumps({
+        "event_name": "Local test",
+        "threat_actor": "Training actor",
+        "iocs": [{"type": "domain", "value": "example.test"}],
+    }), encoding="utf-8")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"Event": {}}
+
+    monkeypatch.setattr(ioc_ingester.requests, "post", lambda *args, **kwargs: FakeResponse())
+    with pytest.raises(RuntimeError, match="Event.id"):
+        ioc_ingester.create_misp_event(
+            ioc_file,
+            misp_url="http://localhost:8081",
+            api_key="test-key",
+        )
