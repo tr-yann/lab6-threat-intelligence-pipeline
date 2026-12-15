@@ -41,6 +41,8 @@ jobs:
                   list(yaml.safe_load_all(stream))
               print(f"valid YAML: {path}")
           PY
+      - name: Validate MISP Compose configuration
+        run: docker compose --env-file 03-implementation/.env.example -f 03-implementation/docker-compose.yml config --quiet
       - name: Run tests when present
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
