@@ -64,13 +64,17 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
                     raise ValueError("invalid URL")
         except ValueError as exc:
             raise ValueError(f"Invalid {ioc_type} IOC at index {index}: {value!r}.") from exc
+        to_ids = ioc.get("to_ids", False)
+        if not isinstance(to_ids, bool):
+            raise ValueError(f"IOC to_ids at index {index} must be a boolean.")
         attributes.append({
             "type": ioc_type,
             "value": value,
             "category": "Network activity" if ioc_type in {
                 "ip-dst", "ip-src", "domain", "hostname", "url"
             } else "Payload delivery",
-            "to_ids": True,
+            # Detection export is opt-in; unverified indicators are not enabled by default.
+            "to_ids": to_ids,
             "comment": str(ioc.get("comment", "")),
         })
 
@@ -78,8 +82,9 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
         "Event": {
             "info": f"CTI: {event_name.strip()} - {threat_actor.strip()}",
             "distribution": "0",
-            "threat_level_id": "1",
-            "analysis": "2",
+            "threat_level_id": "4",
+            "analysis": "0",
+            "published": False,
             "Attribute": attributes,
         }
     }
