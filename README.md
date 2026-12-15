@@ -33,7 +33,8 @@ The example event remains private and unpublished. IOC detection export is disab
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [MISP deployment guide (FR) / Guide de déploiement MISP (FR)](03-implementation/DEPLOYMENT_fr.md)
+- [MISP deployment guide (EN)](03-implementation/DEPLOYMENT.md)
+- [Guide de déploiement MISP (FR)](03-implementation/DEPLOYMENT_fr.md)
 
 
 ---
@@ -56,12 +57,12 @@ Le SOC d'une organisation est submergé par les alertes brutes mais manque de co
 
 ## Exécuter le lab MISP local
 
-Suivre 03-implementation/DEPLOYMENT.md pour générer des identifiants uniques et démarrer la pile MISP épinglée. Lorsque MISP est opérationnel, créer une clé API pour le compte du lab et exécuter :
+Suivre 03-implementation/DEPLOYMENT_fr.md pour générer des identifiants uniques et démarrer la pile MISP épinglée. Lorsque MISP est opérationnel, créer une clé API pour le compte du lab et exécuter :
 
 ```bash
 cd 03-implementation
 export MISP_URL=http://localhost:8081
-export MISP_API_KEY='<clé API de l\'instance MISP locale>'
+export MISP_API_KEY="REMPLACER_PAR_LA_CLE_API_MISP"
 python ioc_ingester.py
 ```
 
