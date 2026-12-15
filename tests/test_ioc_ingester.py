@@ -16,7 +16,10 @@ def test_builds_private_misp_event_with_validated_iocs():
     })
     event = payload["Event"]
     assert event["distribution"] == "0"
-    assert event["Attribute"][0]["to_ids"] is True
+    assert event["Attribute"][0]["to_ids"] is False
+    assert event["threat_level_id"] == "4"
+    assert event["analysis"] == "0"
+    assert event["published"] is False
     assert event["Attribute"][0]["value"] == "example.test"
 
 
@@ -135,3 +138,21 @@ def test_rejects_misp_response_without_event_id(tmp_path, monkeypatch):
             misp_url="http://localhost:8081",
             api_key="test-key",
         )
+
+
+def test_detection_export_requires_explicit_boolean_opt_in():
+    payload = build_misp_event({
+        "event_name": "Reviewed incident",
+        "threat_actor": "Unattributed",
+        "iocs": [{"type": "domain", "value": "example.test", "to_ids": True}],
+    })
+    assert payload["Event"]["Attribute"][0]["to_ids"] is True
+
+
+def test_rejects_non_boolean_to_ids_value():
+    with pytest.raises(ValueError, match="to_ids"):
+        build_misp_event({
+            "event_name": "Test",
+            "threat_actor": "Actor",
+            "iocs": [{"type": "domain", "value": "example.test", "to_ids": "true"}],
+        })
