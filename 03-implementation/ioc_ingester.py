@@ -5,10 +5,13 @@ MISP_API_KEY through the environment; never commit production credentials.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import os
+import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 import requests
@@ -40,9 +43,30 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"Unsupported IOC type at index {index}: {ioc_type!r}.")
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"IOC value at index {index} must be non-empty.")
+        value = value.strip()
+        try:
+            if ioc_type in {"ip-dst", "ip-src"}:
+                ipaddress.ip_address(value)
+            elif ioc_type in {"md5", "sha1", "sha256"}:
+                expected_length = {"md5": 32, "sha1": 40, "sha256": 64}[ioc_type]
+                if not re.fullmatch(r"[A-Fa-f0-9]+", value) or len(value) != expected_length:
+                    raise ValueError("invalid digest")
+            elif ioc_type in {"domain", "hostname"}:
+                candidate = value.rstrip(".")
+                if len(candidate) > 253 or not all(
+                    re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+                    for label in candidate.split(".")
+                ):
+                    raise ValueError("invalid hostname")
+            elif ioc_type == "url":
+                parsed = urlsplit(value)
+                if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+                    raise ValueError("invalid URL")
+        except ValueError as exc:
+            raise ValueError(f"Invalid {ioc_type} IOC at index {index}: {value!r}.") from exc
         attributes.append({
             "type": ioc_type,
-            "value": value.strip(),
+            "value": value,
             "category": "Network activity" if ioc_type in {
                 "ip-dst", "ip-src", "domain", "hostname", "url"
             } else "Payload delivery",
@@ -70,8 +94,16 @@ def create_misp_event(
     """Submit validated IOCs to MISP and return the created event ID."""
     base_url = (misp_url or os.getenv("MISP_URL", "")).rstrip("/")
     key = api_key or os.getenv("MISP_API_KEY")
-    if not base_url.startswith("https://") and not base_url.startswith("http://localhost"):
-        raise ValueError("MISP_URL must use HTTPS (HTTP is allowed only for localhost).")
+    parsed_base = urlsplit(base_url)
+    local_hosts = {"localhost", "127.0.0.1", "::1"}
+    if parsed_base.scheme != "https" and not (
+        parsed_base.scheme == "http" and parsed_base.hostname in local_hosts
+    ):
+        raise ValueError("MISP_URL must use HTTPS (HTTP is allowed only for loopback hosts).")
+    if not parsed_base.hostname or parsed_base.username or parsed_base.password:
+        raise ValueError("MISP_URL must be an absolute URL without embedded credentials.")
+    if not verify_tls and parsed_base.hostname not in local_hosts:
+        raise ValueError("TLS verification may be disabled only for loopback testing.")
     if not key:
         raise RuntimeError("Set MISP_API_KEY in the environment.")
 
