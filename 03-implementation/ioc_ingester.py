@@ -112,7 +112,7 @@ def create_misp_event(
     payload = build_misp_event(intel_data)
 
     response = requests.post(
-        f"{base_url}/events",
+        f"{base_url}/events/add",
         headers={
             "Authorization": key,
             "Accept": "application/json",
