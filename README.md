@@ -31,6 +31,11 @@ The example event remains private and unpublished. IOC detection export is disab
 - `04-operations/`: Runbook for intelligence gathering and sharing.
 - `05-governance/`: Threat Intelligence Briefing template and example.
 
+## Additional language resource / Ressource linguistique complémentaire
+
+- [MISP deployment guide (FR) / Guide de déploiement MISP (FR)](03-implementation/DEPLOYMENT_fr.md)
+
+
 ---
 
 <details>
