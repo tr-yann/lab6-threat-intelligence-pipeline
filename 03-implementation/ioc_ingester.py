@@ -60,7 +60,7 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
                     raise ValueError("invalid hostname")
             elif ioc_type == "url":
                 parsed = urlsplit(value)
-                if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+                if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
                     raise ValueError("invalid URL")
         except ValueError as exc:
             raise ValueError(f"Invalid {ioc_type} IOC at index {index}: {value!r}.") from exc
