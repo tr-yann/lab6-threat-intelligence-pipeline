@@ -156,3 +156,21 @@ def test_rejects_non_boolean_to_ids_value():
             "threat_actor": "Actor",
             "iocs": [{"type": "domain", "value": "example.test", "to_ids": "true"}],
         })
+
+
+def test_official_misp_compose_is_version_pinned_and_local_only():
+    from pathlib import Path
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    compose = yaml.safe_load((root / "03-implementation/docker-compose.yml").read_text(encoding="utf-8"))
+    env = (root / "03-implementation/.env.example").read_text(encoding="utf-8")
+    assert "CORE_RUNNING_TAG=v3.0.0" in env
+    assert "MODULES_RUNNING_TAG=v3.1.7" in env
+    assert "GUARD_RUNNING_TAG=v1.4.1" in env
+    assert "NGINX_HTTP_PORT=127.0.0.1:8081" in env
+    assert "NGINX_HTTPS_PORT=127.0.0.1:8443" in env
+    assert "ADMIN_PASSWORD=CHANGE_ME" in env
+    assert "MYSQL_ROOT_PASSWORD=CHANGE_ME" in env
+    assert not compose["services"]["db"].get("ports")
+    assert not compose["services"]["redis"].get("ports")
