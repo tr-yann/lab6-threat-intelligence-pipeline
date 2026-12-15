@@ -27,12 +27,12 @@ The first initialization can take several minutes. Wait until the MISP core heal
 Obtain an API key from the MISP administrator account and set MISP_URL and MISP_API_KEY in the shell environment used to run ioc_ingester.py. Use HTTPS with a trusted certificate for any non-loopback deployment. The ingester refuses non-loopback HTTP and TLS verification bypass.
 
 ```bash
-export MISP_URL=https://localhost:8443
+export MISP_URL=http://localhost:8081
 export MISP_API_KEY='<API key from MISP>'
 python ioc_ingester.py
 ```
 
-The example URL above requires a trusted local certificate; do not disable certificate verification to work around certificate errors.
+HTTP is permitted only because this endpoint is bound to loopback. For any non-loopback deployment, use HTTPS with a trusted certificate; do not disable certificate verification to work around certificate errors.
 
 ## Security and scope
 
