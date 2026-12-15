@@ -3,7 +3,7 @@
 English Version (Scroll down for French Version)
 
 ## Business Problem
-An organization's SOC is overwhelmed by raw alerts but lacks context. They are reacting to attacks instead of anticipating them. The CISO requires a Threat Intelligence capability to collect Indicators of Compromise (IOCs), structure them using open standards (STIX/TAXII), and generate actionable intelligence briefings for the security team and the board.
+An organization's SOC is overwhelmed by raw alerts but lacks context. They are reacting to attacks instead of anticipating them. The CISO requires a Threat Intelligence capability to validate Indicators of Compromise (IOCs), structure them as MISP events and attributes, and generate intelligence briefings for the security team and the board. STIX/TAXII interoperability is provided through MISP's supported export and feed integrations; the sample ingester itself creates MISP-native events.
 
 ## Key Features
 - **Threat Intelligence Platform:** A local MISP (Malware Information Sharing Platform) instance deployed via Docker.
@@ -28,7 +28,7 @@ An organization's SOC is overwhelmed by raw alerts but lacks context. They are r
 # Lab 6 : Pipeline de Renseignement sur les Menaces (CTI)
 
 ## Le Problème Métier
-Le SOC d'une organisation est submergé par les alertes brutes mais manque de contexte. Il réagit aux attaques au lieu de les anticiper. Le CISO exige une capacité de renseignement sur les menaces (CTI) pour collecter les Indicateurs de Compromission (IOC), les structurer via des standards ouverts (STIX/TAXII) et générer des briefings de renseignement exploitables pour l'équipe de sécurité et le conseil d'administration.
+Le SOC d'une organisation est submergé par les alertes brutes mais manque de contexte. Il réagit aux attaques au lieu de les anticiper. Le CISO exige une capacité de renseignement sur les menaces (CTI) pour valider les Indicateurs de Compromission (IOC), les structurer sous forme d'événements et d'attributs MISP et générer des briefings exploitables pour l'équipe de sécurité et le conseil d'administration. L'interopérabilité STIX/TAXII repose sur les fonctions d'export et d'intégration de flux prises en charge par MISP ; l'ingéreur de démonstration crée directement des événements au format MISP.
 
 ## Fonctionnalités Clés
 - **Plateforme de Renseignement :** Une instance locale de MISP (Malware Information Sharing Platform) déployée via Docker.
