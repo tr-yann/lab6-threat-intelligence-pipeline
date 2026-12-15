@@ -53,7 +53,7 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
                     raise ValueError("invalid digest")
             elif ioc_type in {"domain", "hostname"}:
                 candidate = value.rstrip(".")
-                if len(candidate) > 253 or not all(
+                if not candidate or len(candidate) > 253 or not all(
                     re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
                     for label in candidate.split(".")
                 ):
