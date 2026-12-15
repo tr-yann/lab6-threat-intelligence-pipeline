@@ -32,3 +32,23 @@ def test_rejects_unsupported_ioc_type():
 def test_rejects_empty_ioc_collection():
     with pytest.raises(ValueError, match="non-empty list"):
         build_misp_event({"event_name": "Test", "threat_actor": "Actor", "iocs": []})
+
+
+@pytest.mark.parametrize(
+    ("ioc_type", "value"),
+    [
+        ("ip-dst", "999.1.1.1"),
+        ("md5", "not-a-hash"),
+        ("sha256", "abcd"),
+        ("domain", "."),
+        ("hostname", "bad..example"),
+        ("url", "javascript:alert(1)"),
+    ],
+)
+def test_rejects_malformed_ioc_values(ioc_type, value):
+    with pytest.raises(ValueError, match="Invalid"):
+        build_misp_event({
+            "event_name": "Test",
+            "threat_actor": "Actor",
+            "iocs": [{"type": ioc_type, "value": value}],
+        })
