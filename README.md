@@ -56,7 +56,7 @@ Suivre 03-implementation/DEPLOYMENT.md pour générer des identifiants uniques e
 ```bash
 cd 03-implementation
 export MISP_URL=http://localhost:8081
-export MISP_API_KEY='<clé API de l instance MISP locale>'
+export MISP_API_KEY='<clé API de l\'instance MISP locale>'
 python ioc_ingester.py
 ```
 
