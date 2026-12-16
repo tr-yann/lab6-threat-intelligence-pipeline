@@ -35,7 +35,7 @@ jobs:
       - name: Bandit security analysis
         run: |
           if [ -f "03-implementation/app.py" ]; then
-            bandit -r . -x tests,.venv,venv,03-implementation/app.py --severity-level high --confidence-level high
+            bandit -r . -x tests,.venv,venv,03-implementation/app.py --severity-level high --confidence-level high --severity-level high --confidence-level high
           else
             bandit -r . -x tests,.venv,venv --severity-level high --confidence-level high
           fi
