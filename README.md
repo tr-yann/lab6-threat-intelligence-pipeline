@@ -31,6 +31,11 @@ The example event remains private and unpublished. IOC detection export is disab
 - `04-operations/`: Runbook for intelligence gathering and sharing.
 - `05-governance/`: Threat Intelligence Briefing template and example.
 
+
+## Authorised OSINT enrichment / Enrichissement OSINT autorisé
+
+- [BBOT authorised attack-surface discovery (EN/FR)](docs/BBOT_AUTHORISED_OSINT_EN_FR.md)
+
 ## Additional language resource / Ressource linguistique complémentaire
 
 - [MISP deployment guide (EN)](03-implementation/DEPLOYMENT.md)
