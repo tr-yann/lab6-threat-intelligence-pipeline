@@ -58,6 +58,8 @@ jobs:
           while IFS= read -r -d '' script; do
             bash -n "$script"
           done < <(find . -name '*.sh' -not -path '*/.git/*' -print0)
+      - name: Validate MISP Compose configuration
+        run: docker compose --env-file 03-implementation/.env.example -f 03-implementation/docker-compose.yml config --quiet
       - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
