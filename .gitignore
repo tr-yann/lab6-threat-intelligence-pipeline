@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MISP local secrets and generated state
+03-implementation/.env
+03-implementation/configs/
+03-implementation/logs/
+03-implementation/files/
+03-implementation/gnupg/
+03-implementation/ssl/
