@@ -1,18 +1,16 @@
-﻿[Read in English](context_en.md) | Version Française
+[Read in English](context_en.md) | Version Française
 
-# Contexte : Pipeline de Renseignement sur les Menaces
+# Contexte : Pipeline de renseignement sur les menaces
 
-## Le Problème Métier
-Le Centre Opérationnel de Sécurité (SOC) de l'entreprise est réactif. Il voit un pare-feu bloquer une IP, mais il ne sait pas qui est derrière, quel malware est utilisé, ou si l'attaque fait partie d'une campagne plus large. La direction exige une défense proactive.
+## Problématique métier
+Le centre opérationnel de sécurité (SOC) reçoit des alertes et bloque des infrastructures malveillantes, mais les analystes ont besoin de contexte pour comprendre l'activité, évaluer le niveau de confiance et déterminer si un indicateur est lié à une campagne plus vaste. La direction attend un renseignement qui facilite des décisions défensives priorisées, plutôt qu'une liste brute d'indicateurs.
 
-## Contraintes Réglementaires et de Conformité
-- **NIST CSF 2.0** : ID.RA-01 (Les vulnérabilités et menaces sont identifiées) et DE.AE-02 (Les événements potentiellement indésirables sont analysés pour comprendre les cibles d'attaque).
-- **ISO 27001:2022 A.5.7** : Renseignement sur les menaces (Les informations relatives aux menaces doivent être collectées et analysées).
-- **NIS2** : Exige une compréhension du paysage des menaces pour les entités critiques.
+## Contexte réglementaire et conformité
+- **NIST CSF 2.0 :** ID.RA-01 soutient l'identification et la consignation des vulnérabilités et des menaces ; DE.AE-02 soutient l'analyse des événements potentiellement préjudiciables.
+- **ISO/IEC 27001:2022, annexe A.5.7 :** les renseignements sur les menaces doivent être collectés et analysés.
+- **NIS2, article 21 :** une capacité structurée de renseignement sur les menaces peut contribuer à l'analyse des risques et aux politiques de sécurité des systèmes d'information lorsque NIS2 s'applique. NIS2 n'impose ni MISP ni une plateforme autonome de renseignement sur les menaces.
 
-## Critères de Succès
-1. **Plateforme :** Une instance MISP fonctionnelle tournant localement.
-2. **Automatisation :** Un script Python qui ingère un fichier JSON de données de menace et le formate pour MISP.
-3. **Livrable Actionnable :** Un briefing de renseignement en markdown qui répond à trois questions : Quelle est la menace ? Pourquoi cela nous concerne-t-il ? Que devons-nous faire ?
-
-
+## Critères de réussite
+1. **Plateforme :** une instance MISP fonctionne localement pour le lab.
+2. **Automatisation :** un script Python ingère un fichier JSON de données sur les menaces, valide et normalise son contenu, puis formate les enregistrements pris en charge pour MISP.
+3. **Livrable exploitable :** un briefing explique la menace, sa pertinence pour l'organisation, le niveau de confiance et les limites des informations, ainsi que les mesures défensives recommandées.
