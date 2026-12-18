@@ -14,4 +14,6 @@
 - La clé API MISP est codée en dur dans le script Python pour les besoins du lab. En production, elle doit être stockée dans des variables d'environnement ou un gestionnaire de secrets.
 - Le briefing de renseignement est basé sur un scénario fictif. Le CTI réel nécessite des analystes humains pour vérifier les sources et le contexte.
 
+## Note sur les preuves et l'interprétation
 
+Le briefing de renseignement est un support de formation synthétique. Ses indicateurs, nom de campagne, références à un acteur et évaluations de confiance ne doivent pas être utilisés comme renseignement opérationnel ni diffusés comme des faits vérifiés. Décrire le format de données et le comportement API de l'ingesteur à partir de l'implémentation actuelle ; ne pas revendiquer l'ingestion STIX/TAXII ni le blocage automatisé dans le SIEM sans implémentation et test.
