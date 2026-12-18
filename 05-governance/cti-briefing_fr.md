@@ -1,37 +1,30 @@
-﻿[Read in English](cti-briefing_en.md) | Version Française
+# Briefing de renseignement : Opération Silent Shadow
 
-# Briefing de Renseignement : Opération Silent Shadow
+**Date :** 11 décembre 2026  
+**Classification :** TLP:AMBER (diffusion limitée à la communauté de partage autorisée)  
+**Préparé par :** Analyste en renseignement sur les menaces
 
-**Date :** 11 décembre 2026
-**Classification :** TLP:AMBER (Diffusion limitée)
-**Préparé par :** Analyste en Renseignement sur les Menaces
+> **Scénario de formation :** ce briefing est entièrement fictif. Le nom de campagne, l'attribution, le récit et les indicateurs sont synthétiques. Ils ne constituent pas du renseignement vérifié et ne doivent pas être utilisés pour le blocage, la chasse, la diffusion externe ou l'attribution d'un incident.
 
-## 1. Résumé Exécutif
-Une nouvelle campagne de spearphishing, suivie sous le nom de "Operation Silent Shadow", a été identifiée ciblant les institutions financières en Europe. La campagne est attribuée avec une confiance modérée à APT-29 (Cozy Bear). L'objectif principal semble être l'exfiltration de données financières clients et de stratégies d'investissement internes.
+## 1. Résumé exécutif
+Cet exercice modélise un signalement fictif de spearphishing visant des institutions financières en Europe. Le scénario utilise une allégation non vérifiée d'activité associée à APT29 afin de s'exercer à l'évaluation du niveau de confiance. Aucune attribution n'est formulée. Un indicateur ou un chevauchement d'infrastructure ne suffit pas à identifier un acteur.
 
-## 2. Détails Techniques (IOCs)
-Les Indicateurs de Compromission (IOC) suivants ont été identifiés et ingérés dans notre plateforme MISP :
-- **Serveur C2 :** `198.51.100.45` (Infrastructure de Commande et Contrôle)
-- **Domaine de Phishing :** `secure-finance-portal.com`
-- **Hash du Malware (SHA256) :** `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+## 2. Indicateurs synthétiques
+Les valeurs suivantes sont des exemples réservés ou des espaces réservés non opérationnels :
+- **Adresse IPv4 d'exemple :** `198.51.100.45` (plage documentaire TEST-NET-2 ; pas un indicateur C2 actif).
+- **Domaine d'exemple :** `secure-finance-portal.example` (espace de noms réservé aux exemples ; pas un domaine de phishing actif).
+- **SHA-256 d'exemple :** `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` (empreinte d'un fichier vide ; pas une preuve de logiciel malveillant).
 
-## 3. Impact Métier
-Si elle réussit, cette campagne pourrait entraîner :
-- **Réglementaire :** Des amendes sévères en vertu du RGPD et de DORA pour défaut de protection des données clients.
-- **Réputationnel :** Perte de confiance des clients si les stratégies d'investissement fuient.
-- **Opérationnel :** Temps d'arrêt pendant le confinement et la remédiation des terminaux infectés.
+Ne pas soumettre ces valeurs à des listes de blocage de production ni les présenter comme des indicateurs collectés lors d'une campagne réelle.
 
-## 4. Actions Recommandées
-**SOC (Immédiat) :**
-- Bloquer l'IP C2 et le domaine de phishing au niveau du pare-feu périmétrique et du DNS.
-- Déployer le hash du malware sur la solution EDR pour blocage et chasse.
-- Rechercher dans les logs email tout email entrant provenant de `secure-finance-portal.com`.
+## 3. Impact métier illustratif
+Une campagne réelle comparable pourrait entraîner des conséquences réglementaires, réputationnelles et opérationnelles. Les obligations effectives dépendent de l'entité concernée, du traitement, des faits de l'incident, du champ juridique et des seuils de déclaration applicables. Une attaque de phishing n'entraîne pas automatiquement des amendes au titre du RGPD ou de DORA.
 
-**IT (Immédiat) :**
-- Forcer la réinitialisation des mots de passe pour tout utilisateur ayant interagi avec le domaine de phishing.
+## 4. Actions d'exercice
+- Valider tout indicateur réel à partir de sources faisant autorité et de la télémétrie interne avant toute mesure de confinement.
+- Préserver la source, l'heure de collecte, le niveau de confiance, le contexte, l'expiration et la revue des faux positifs.
+- Ne pas bloquer ni imposer une réinitialisation de mot de passe au seul motif qu'un utilisateur a rencontré un domaine non vérifié. Confirmer l'interaction, la saisie d'identifiants ou la compromission et suivre le processus d'incident.
+- Examiner les contrôles d'authentification des courriels, notamment SPF, DKIM et DMARC, selon un plan de déploiement progressif.
+- Consigner les décisions et preuves comme résultats synthétiques de l'exercice.
 
-**Conseil (Stratégique) :**
-- Approuver le budget pour un filtrage email renforcé (application de DMARC).
-- Revoir le plan de réponse aux incidents face aux menaces de niveau étatique.
-
-
+Ce briefing est un support de formation des analystes, et non un rapport de menace opérationnel.
