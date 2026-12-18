@@ -14,4 +14,6 @@
 - The MISP API key is hardcoded in the Python script for lab purposes. In production, it must be stored in environment variables or a secrets manager.
 - The intelligence briefing is based on a mock scenario. Real CTI requires human analysts to verify sources and context.
 
+## Evidence and interpretation note
 
+The intelligence briefing is synthetic training material. Its indicators, campaign name, actor references and confidence assessments must not be used as live threat intelligence or circulated as verified facts. The ingester's supported data format and API behaviour must be described from the current implementation; do not claim STIX/TAXII ingestion or automated SIEM blocking unless implemented and tested.
