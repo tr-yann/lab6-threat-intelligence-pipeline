@@ -1,5 +1,9 @@
 ﻿# Lab 6: Threat Intelligence (CTI) Pipeline
 
+[English](#english-version) | [Français](#french-version)
+
+<a id="english-version"></a>
+
 English Version (Scroll down for French Version)
 
 ## Business Problem
@@ -49,6 +53,7 @@ The example event remains private and unpublished. IOC detection export is disab
 
 <br>
 
+<a id="french-version"></a>
 # Lab 6 : Pipeline de Renseignement sur les Menaces (CTI)
 
 ## Le Problème Métier
