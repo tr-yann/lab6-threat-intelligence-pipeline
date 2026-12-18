@@ -1,18 +1,16 @@
-﻿[Lire en Français](context_fr.md) | English Version
+[Lire en Français](context_fr.md) | English Version
 
 # Context: Threat Intelligence Pipeline
 
 ## Business Problem
-The company's Security Operations Center (SOC) is reactive. They see a firewall block an IP, but they don't know who is behind it, what malware they use, or if the attack is part of a larger campaign. Management wants proactive defense. 
+The Security Operations Center (SOC) receives alerts and blocks malicious infrastructure, but analysts need context to understand the activity, assess confidence and determine whether an indicator relates to a wider campaign. Management wants intelligence that supports prioritised defensive decisions rather than an unfiltered list of indicators.
 
-## Regulatory and Compliance Constraints
-- **NIST CSF 2.0**: ID.RA-01 (Vulnerabilities and threats are identified) and DE.AE-02 (Potentially adverse events are analyzed to understand attack targets).
-- **ISO 27001:2022 A.5.7**: Threat intelligence (Information relating to information security threats shall be collected and analyzed).
-- **NIS2**: Requires an understanding of the threat environment for critical entities.
+## Regulatory and Compliance Context
+- **NIST CSF 2.0:** ID.RA-01 supports identifying and recording vulnerabilities and threats; DE.AE-02 supports analysing potentially adverse events.
+- **ISO/IEC 27001:2022 Annex A.5.7:** Threat intelligence should be collected and analysed.
+- **NIS2 Article 21:** A structured threat-intelligence capability can support the organisation's risk analysis and information-system security policies where NIS2 applies. NIS2 does not prescribe MISP or require a standalone threat-intelligence platform.
 
 ## Success Criteria
-1. **Platform:** A working MISP instance running locally.
-2. **Automation:** A Python script that ingests a JSON file of threat data and formats it for MISP.
-3. **Actionable Output:** A markdown intelligence briefing that answers three questions: What is the threat? Why does it matter to us? What should we do about it?
-
-
+1. **Platform:** A MISP instance runs locally for the lab.
+2. **Automation:** A Python script ingests a JSON threat-data file, validates and normalises its contents, then formats supported records for MISP.
+3. **Actionable Output:** An intelligence briefing explains the threat, its relevance to the organisation, confidence and limitations, and recommended defensive actions.
