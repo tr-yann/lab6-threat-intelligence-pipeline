@@ -90,3 +90,8 @@ L'événement d'exemple reste privé et non publié. L'export des IOC vers les o
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
 - [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+
+
+## Governance and assurance work product / Livrable de gouvernance et d'assurance
+
+- [cti governance and intelligence quality (EN/FR)](05-governance/cti-governance-and-intelligence-quality_en_fr.md)
