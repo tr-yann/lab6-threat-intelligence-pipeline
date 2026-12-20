@@ -14,3 +14,6 @@ Le centre opérationnel de sécurité (SOC) reçoit des alertes et bloque des in
 1. **Plateforme :** une instance MISP fonctionne localement pour le lab.
 2. **Automatisation :** un script Python ingère un fichier JSON de données sur les menaces, valide et normalise son contenu, puis formate les enregistrements pris en charge pour MISP.
 3. **Livrable exploitable :** un briefing explique la menace, sa pertinence pour l'organisation, le niveau de confiance et les limites des informations, ainsi que les mesures défensives recommandées.
+
+
+Il s'agit d'un exercice de formation et de portfolio. L'organisation, les données sur les menaces et les références à des campagnes sont illustratives ; aucune analyse de renseignement opérationnelle ni aucun déploiement réel ne sont revendiqués.
