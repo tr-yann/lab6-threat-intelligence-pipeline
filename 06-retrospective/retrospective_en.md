@@ -3,7 +3,7 @@
 # Retrospective: Lab 6
 
 ## What Worked Well
-- **Intelligence Cycle:** Structuring the lab around the intelligence cycle (Direction, Collection, Processing, Analysis, Dissemination) proved that CTI is a process, not just a tool.
+- **Intelligence cycle:** Structuring the lab around direction, collection, processing, analysis and dissemination illustrates a process-oriented CTI approach. The exercise does not establish operational intelligence capability or validate the fictional indicators.
 - **API Automation:** Writing the Python script to interact with the MISP API showed how to eliminate manual data entry, which is a major bottleneck in SOC operations.
 
 ## What I Would Do Differently
