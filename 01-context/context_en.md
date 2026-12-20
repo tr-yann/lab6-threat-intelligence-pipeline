@@ -14,3 +14,6 @@ The Security Operations Center (SOC) receives alerts and blocks malicious infras
 1. **Platform:** A MISP instance runs locally for the lab.
 2. **Automation:** A Python script ingests a JSON threat-data file, validates and normalises its contents, then formats supported records for MISP.
 3. **Actionable Output:** An intelligence briefing explains the threat, its relevance to the organisation, confidence and limitations, and recommended defensive actions.
+
+
+This is a training and portfolio exercise. The organisation, threat data and campaign references are illustrative; no live threat-intelligence assessment or operational deployment is claimed.
