@@ -3,7 +3,7 @@
 # Retour d'Expérience : Lab 6
 
 ## Ce qui a bien fonctionné
-- **Cycle du Renseignement :** Structurer le lab autour du cycle du renseignement (Direction, Collecte, Traitement, Analyse, Diffusion) a prouvé que le CTI est un processus, pas seulement un outil.
+- **Cycle du renseignement :** La structuration du lab autour de l'orientation, de la collecte, du traitement, de l'analyse et de la diffusion illustre une approche CTI fondée sur les processus. Cet exercice ne démontre pas une capacité opérationnelle de renseignement et ne valide pas les indicateurs fictifs.
 - **Automatisation API :** Écrire le script Python pour interagir avec l'API MISP a montré comment éliminer la saisie manuelle des données, qui est un goulot d'étranglement majeur dans les opérations SOC.
 
 ## Ce que je ferais différemment
