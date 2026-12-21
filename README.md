@@ -95,3 +95,10 @@ L'événement d'exemple reste privé et non publié. L'export des IOC vers les o
 ## Governance and assurance work product / Livrable de gouvernance et d'assurance
 
 - [cti governance and intelligence quality (EN/FR)](05-governance/cti-governance-and-intelligence-quality_en_fr.md)
+
+
+## Scenario status / Statut du scénario
+
+The MISP environment and IOC bundle are synthetic training material. Actor names, campaign descriptions and indicators are not verified threat intelligence and must not be used for live blocking, attribution or external sharing.
+
+L’environnement MISP et le jeu d’IOC sont des supports pédagogiques synthétiques. Les noms d’acteurs, descriptions de campagnes et indicateurs ne constituent pas du renseignement vérifié et ne doivent pas être utilisés pour un blocage en production, une attribution ou un partage externe.
