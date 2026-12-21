@@ -11,7 +11,7 @@
 - **Intégration SIEM :** J'ajouterais un script qui extrait les IOCs ingérés de MISP et génère automatiquement des règles Wazuh (comme celles du Lab 3) pour bloquer le trafic.
 
 ## Risques Résiduels
-- La clé API MISP est codée en dur dans le script Python pour les besoins du lab. En production, elle doit être stockée dans des variables d'environnement ou un gestionnaire de secrets.
+- La clé API MISP est lue depuis la variable d'environnement `MISP_API_KEY` ; l'implémentation actuelle ne la code pas en dur dans le source Python. En production, il convient également d'utiliser un gestionnaire de secrets, des permissions API limitées, une rotation et une validation TLS appropriée.
 - Le briefing de renseignement est basé sur un scénario fictif. Le CTI réel nécessite des analystes humains pour vérifier les sources et le contexte.
 
 ## Note sur les preuves et l'interprétation
