@@ -60,6 +60,53 @@ jobs:
           done < <(find . -name '*.sh' -not -path '*/.git/*' -print0)
       - name: Validate MISP Compose configuration
         run: docker compose --env-file 03-implementation/.env.example -f 03-implementation/docker-compose.yml config --quiet
+      - name: Runtime-smoke-test the pinned MISP stack
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          cd 03-implementation
+          python - <<'PY'
+          from pathlib import Path
+          import secrets
+          source = Path(".env.example").read_text(encoding="utf-8")
+          lines = []
+          for line in source.splitlines():
+              if "=" in line and line.split("=", 1)[1].startswith("CHANGE_ME"):
+                  key = line.split("=", 1)[0]
+                  line = f"{key}={secrets.token_urlsafe(32)}"
+              lines.append(line)
+          Path(".env").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          PY
+          chmod 600 .env
+          docker compose --env-file .env config --quiet
+          docker compose --env-file .env up -d
+          cleanup() {
+            docker compose --env-file .env down --volumes --remove-orphans
+            rm -f .env
+          }
+          trap cleanup EXIT
+          core_id="$(docker compose --env-file .env ps -q misp-core)"
+          if [ -z "$core_id" ]; then
+            docker compose --env-file .env ps
+            exit 1
+          fi
+          healthy=false
+          for attempt in $(seq 1 90); do
+            status="$(docker inspect --format='{{.State.Health.Status}}' "$core_id" 2>/dev/null || true)"
+            if [ "$status" = "healthy" ]; then
+              healthy=true
+              break
+            fi
+            sleep 10
+          done
+          if [ "$healthy" != true ]; then
+            docker compose --env-file .env ps
+            docker compose --env-file .env logs --tail=100
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 http://127.0.0.1:8081/users/login >/dev/null
+          echo "Pinned MISP core health check and local web login route passed."
+
       - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
