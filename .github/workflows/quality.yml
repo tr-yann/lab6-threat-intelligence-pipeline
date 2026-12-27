@@ -75,7 +75,7 @@ jobs:
                   key = line.split("=", 1)[0]
                   line = f"{key}={secrets.token_urlsafe(32)}"
               lines.append(line)
-          Path(".env").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
           chmod 600 .env
           docker compose --env-file .env config --quiet
