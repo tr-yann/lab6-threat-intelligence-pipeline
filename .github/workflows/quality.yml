@@ -183,7 +183,7 @@ jobs:
 
       - name: Check merge markers
         run: |
-          ! grep -RInE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git .
+          ! git grep -nE '^(<<<<<<<|=======|>>>>>>>)'
 
   secret-scan:
     runs-on: ubuntu-latest
