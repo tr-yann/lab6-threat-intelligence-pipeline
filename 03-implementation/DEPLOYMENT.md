@@ -34,6 +34,10 @@ python ioc_ingester.py
 
 HTTP is permitted only because this endpoint is bound to loopback. For any non-loopback deployment, use HTTPS with a trusted certificate; do not disable certificate verification to work around certificate errors.
 
+## Continuous integration runtime check
+
+The repository CI validates the Compose configuration and starts the pinned stack with ephemeral credentials. It waits for the MISP core health check and probes the local web login route. This verifies container startup and web reachability in the CI runner; it does not prove a production deployment, external feed synchronisation or ingestion into a separately operated MISP instance. The Python tests separately validate IOC conversion and the authenticated API request contract.
+
 ## Security and scope
 
 - The stack is intended for a local training environment, not production deployment.
