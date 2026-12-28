@@ -1,28 +1,33 @@
-# Portfolio Pathway Mapping / Cartographie des parcours
+# lab6-threat-intelligence-pipeline — Dual-door pathway application / Application aux parcours des deux portes
 
-**Status / Statut:** Planned portfolio enhancement. This maps intended applications; it does not claim all deliverables are complete or validated. / Amélioration prévue. Ce document décrit les usages visés et ne prétend pas que tous les livrables sont achevés ou validés.
+**Identity / Identité:** A primary; B supporting.
 
-## Identity / Identité
-- **Primary door / Porte principale:** A
-- **Scope / Périmètre:** Intelligence requirements, IOC lifecycle, provenance, confidence, expiry, enrichment and operational intelligence reporting.
+## Scope / Périmètre
+
+Cyber threat intelligence requirements, source provenance, IOC validation, ingestion, confidence, expiry and operational reporting.
 
 ## Five pathways / Cinq parcours
-- **Employment / Emploi:** CTI and security operations
-- **Entrepreneurship and consulting / Entrepreneuriat et conseil:** threat-intelligence capability assessment
-- **Doctoral research / Recherche doctorale:** intelligence in organisational risk decisions
-- **Institutional and international / Institutionnel et international:** information-sharing governance
-- **Investment and enterprise development / Investissement et développement d'entreprise:** external threat exposure in supplier and market decisions.
 
-## Expected evidence / Preuves attendues
-- Executive case study with problem, scope, approach, decisions, evidence and limitations / Étude de cas exécutive avec problème, périmètre, démarche, décisions, preuves et limites.
-- Reproducible implementation or documented analytical method / Mise en œuvre reproductible ou méthode d'analyse documentée.
-- Validation record distinguishing tests, simulation, live-context validation and independent review / Relevé distinguant tests, simulation, validation en contexte et revue indépendante.
-- Consulting scope, assumptions, exclusions, client inputs and deliverables where relevant / Périmètre conseil, hypothèses, exclusions, contributions du client et livrables.
-- Research note only where question, sources, methodology and ethics are defensible / Note de recherche uniquement si question, sources, méthode et éthique sont défendables.
+| Pathway | Status | Subject-specific evidence and intended output |
+|---|---|---|
+| EMP | **Primary** | CTI/SOC leadership case: intelligence requirements, source assessment, confidence, lifecycle, dissemination and operational relevance. |
+| CONSULT | **Primary** | CTI capability review, source-quality framework, ingestion workflow, intelligence reporting and operating-model recommendations. |
+| PHD | **Supporting** | Research direction on intelligence quality, uncertainty and organisational decision-making. |
+| INST | **Primary** | Cross-border threat-information exchange, trust, sharing protocols and institutional governance. |
+| ENTERPRISE | **Supporting** | Threat-informed investment prioritisation, supplier exposure and market/operational risk awareness. |
 
-## Boundaries / Limites
-Use lawful sources and authorised discovery; record source confidence and collection limits.
+## Implemented or documented evidence / Preuves implémentées ou documentées
 
-Do not present portfolio artefacts as prior client delivery, production deployment, certification, academic credit or completed empirical research unless evidenced. Label synthetic data, simulations and desk research. / Ne pas présenter les artefacts comme des missions client, déploiements en production, certifications, crédits académiques ou recherches empiriques achevées sans preuves. Identifier les données synthétiques, simulations et recherches documentaires.
+IOC validation and ingestion pipeline with HTTPS/TLS safeguards, input validation and documented operational constraints.
 
-See the [Dual-Track Professional Portfolio Master Specification](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_MASTER_SPEC_EN.md) for shared standards and completion gates.
+## Assurance boundaries / Limites d'assurance
+
+Live MISP ingestion and external source reliability require environment-specific validation. Intelligence confidence is not certainty or attribution proof.
+
+Portfolio artefacts are not prior client engagements, production deployments, certifications, academic credits or completed empirical research unless separately evidenced. Synthetic fixtures, simulations and desk research must remain labelled.
+
+Les artefacts du portfolio ne constituent pas des missions client antérieures, des déploiements en production, des certifications, des crédits académiques ou des recherches empiriques achevées sans preuves distinctes. Les fixtures synthétiques, simulations et recherches documentaires doivent rester identifiées.
+
+## Governing matrix / Matrice de référence
+
+See the [Dual-Door Portfolio Pathway Matrix](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_PATHWAY_MATRIX_EN_FR.md) and [Master Specification](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_MASTER_SPEC_EN.md).
