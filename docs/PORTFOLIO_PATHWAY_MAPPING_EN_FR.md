@@ -1,4 +1,4 @@
-# lab6-threat-intelligence-pipeline — Dual-door pathway application / Application aux parcours des deux portes
+# lab6-threat-intelligence-pipeline - Dual-door pathway application / Application aux parcours des deux portes
 
 **Identity / Identité:** A primary; B supporting.
 
