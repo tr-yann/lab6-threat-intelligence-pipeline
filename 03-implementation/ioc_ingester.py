@@ -67,6 +67,27 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
         to_ids = ioc.get("to_ids", False)
         if not isinstance(to_ids, bool):
             raise ValueError(f"IOC to_ids at index {index} must be a boolean.")
+        confidence = ioc.get("confidence", 0)
+        if isinstance(confidence, bool) or not isinstance(confidence, int) or not 0 <= confidence <= 100:
+            raise ValueError(f"IOC confidence at index {index} must be an integer from 0 to 100.")
+        source_reference = ioc.get("source_reference", "")
+        if not isinstance(source_reference, str) or len(source_reference) > 2048:
+            raise ValueError(f"IOC source_reference at index {index} must be a string of at most 2048 characters.")
+        analyst_reviewed = ioc.get("analyst_reviewed", False)
+        if not isinstance(analyst_reviewed, bool):
+            raise ValueError(f"IOC analyst_reviewed at index {index} must be a boolean.")
+        if to_ids and (confidence < 70 or not source_reference.strip() or not analyst_reviewed):
+            raise ValueError(
+                f"IOC at index {index} cannot be enabled for detection without confidence >= 70, "
+                "a source reference and explicit analyst review."
+            )
+        provenance = (
+            f"CTI confidence={confidence}/100; "
+            f"source_reference={source_reference.strip() or 'not supplied'}; "
+            f"analyst_reviewed={str(analyst_reviewed).lower()}"
+        )
+        comment = str(ioc.get("comment", "")).strip()
+        combined_comment = f"{comment} | {provenance}" if comment else provenance
         attributes.append({
             "type": ioc_type,
             "value": value,
@@ -75,7 +96,7 @@ def build_misp_event(intel_data: dict[str, Any]) -> dict[str, Any]:
             } else "Payload delivery",
             # Detection export is opt-in; unverified indicators are not enabled by default.
             "to_ids": to_ids,
-            "comment": str(ioc.get("comment", "")),
+            "comment": combined_comment,
         })
 
     return {

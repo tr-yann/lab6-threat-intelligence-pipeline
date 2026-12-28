@@ -140,13 +140,42 @@ def test_rejects_misp_response_without_event_id(tmp_path, monkeypatch):
         )
 
 
-def test_detection_export_requires_explicit_boolean_opt_in():
+def test_detection_export_requires_confidence_provenance_and_analyst_review():
     payload = build_misp_event({
         "event_name": "Reviewed incident",
         "threat_actor": "Unattributed",
-        "iocs": [{"type": "domain", "value": "example.test", "to_ids": True}],
+        "iocs": [{
+            "type": "domain", "value": "example.test", "to_ids": True,
+            "confidence": 85, "source_reference": "case://CTI-2026-001",
+            "analyst_reviewed": True,
+        }],
     })
-    assert payload["Event"]["Attribute"][0]["to_ids"] is True
+    attribute = payload["Event"]["Attribute"][0]
+    assert attribute["to_ids"] is True
+    assert "confidence=85/100" in attribute["comment"]
+    assert "analyst_reviewed=true" in attribute["comment"]
+
+
+@pytest.mark.parametrize("ioc", [
+    {"type": "domain", "value": "example.test", "to_ids": True, "confidence": 69,
+     "source_reference": "case://CTI-1", "analyst_reviewed": True},
+    {"type": "domain", "value": "example.test", "to_ids": True, "confidence": 90,
+     "analyst_reviewed": True},
+    {"type": "domain", "value": "example.test", "to_ids": True, "confidence": 90,
+     "source_reference": "case://CTI-1"},
+])
+def test_detection_export_fails_closed_without_quality_gates(ioc):
+    with pytest.raises(ValueError, match="cannot be enabled for detection"):
+        build_misp_event({"event_name": "Test", "threat_actor": "Actor", "iocs": [ioc]})
+
+
+@pytest.mark.parametrize("confidence", [-1, 101, True, "90"])
+def test_rejects_invalid_confidence_values(confidence):
+    with pytest.raises(ValueError, match="confidence"):
+        build_misp_event({
+            "event_name": "Test", "threat_actor": "Actor",
+            "iocs": [{"type": "domain", "value": "example.test", "confidence": confidence}],
+        })
 
 
 def test_rejects_non_boolean_to_ids_value():

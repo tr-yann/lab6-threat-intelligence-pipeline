@@ -68,3 +68,18 @@ Présenter la menace, les services métier concernés, les preuves d'exposition,
 
 ## Indicateurs
 Couverture des besoins ; délai entre renseignement validé et décision ; part des indicateurs avec provenance et échéance ; utilité évaluée par les destinataires ; taux de faux positifs lorsqu'il est mesurable. Définir les dénominateurs et éviter les volumes sans signification.
+
+
+## Detection-enablement quality gate / Seuil de qualité avant activation en détection
+
+### English
+
+An IOC remains non-detection by default. Setting MISP attribute to_ids=true now requires all three conditions: an integer confidence score from 70 to 100, a non-empty source reference and an explicit analyst_reviewed=true attestation. Confidence is preserved in the attribute comment alongside source provenance and review status. Invalid confidence types, including booleans, are rejected.
+
+This is a governance gate, not a calibrated probability. The score is an analyst assessment and must be supported by source reliability, corroboration, recency, context and false-positive considerations. A high score alone does not establish maliciousness. The training bundle uses a fictional actor label and reserved .test domain; no real-world attribution or indicator is asserted.
+
+### Français
+
+Un IOC reste désactivé pour la détection par défaut. Le passage de l'attribut MISP à to_ids=true exige désormais trois conditions cumulatives : un score de confiance entier compris entre 70 et 100, une référence de source non vide et une attestation explicite analyst_reviewed=true. Le score est conservé dans le commentaire de l'attribut avec la provenance de la source et l'état de la revue. Les types de confiance invalides, y compris les booléens, sont rejetés.
+
+Il s'agit d'un seuil de gouvernance, et non d'une probabilité calibrée. Le score constitue une appréciation d'analyste qui doit s'appuyer sur la fiabilité de la source, la corroboration, la récence, le contexte et l'analyse des faux positifs. Un score élevé ne suffit pas à établir le caractère malveillant. Le jeu d'entraînement utilise un acteur fictif et un domaine réservé en .test ; aucune attribution ni aucun indicateur réel ne sont revendiqués.

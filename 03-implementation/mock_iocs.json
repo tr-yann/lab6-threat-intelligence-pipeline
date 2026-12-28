@@ -1,23 +1,35 @@
 {
   "event_name": "Operation Silent Shadow",
-  "threat_actor": "APT-29 (Cozy Bear)",
+  "threat_actor": "Fictional training actor (no attribution asserted)",
   "description": "A spearphishing campaign targeting financial institutions in Europe. The malware uses a known C2 server and a unique file hash.",
   "date": "2026-12-11",
   "iocs": [
     {
       "type": "ip-dst",
       "value": "198.51.100.45",
-      "comment": "Command and Control (C2) server"
+      "comment": "Command and Control (C2) server",
+      "confidence": 55,
+      "source_reference": "exercise://LAB6-TRAINING-001",
+      "analyst_reviewed": false,
+      "to_ids": false
     },
     {
       "type": "domain",
-      "value": "secure-finance-portal.com",
-      "comment": "Phishing domain mimicking a banking portal"
+      "value": "secure-finance-portal.test",
+      "comment": "Phishing domain mimicking a banking portal",
+      "confidence": 55,
+      "source_reference": "exercise://LAB6-TRAINING-001",
+      "analyst_reviewed": false,
+      "to_ids": false
     },
     {
       "type": "sha256",
       "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "comment": "Malicious payload hash"
+      "comment": "Malicious payload hash",
+      "confidence": 95,
+      "source_reference": "exercise://LAB6-TRAINING-001",
+      "analyst_reviewed": false,
+      "to_ids": false
     }
   ]
 }
