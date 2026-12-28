@@ -42,7 +42,7 @@ The example event remains private and unpublished. IOC detection export is disab
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [MISP deployment guide (EN)]([English](03-implementation/DEPLOYMENT.en.md) | [Français](03-implementation/DEPLOYMENT.fr.md))
+- [MISP deployment guide (EN)](03-implementation/DEPLOYMENT.en.md)
 - [Guide de déploiement MISP (FR)](03-implementation/DEPLOYMENT.fr.md)
 
 
