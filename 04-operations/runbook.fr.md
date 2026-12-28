@@ -1,4 +1,4 @@
-[Read in English](runbook_en.md) | Version Française
+[Read in English](runbook.en.md) | Version Française
 
 # Runbook opérationnel : renseignement sur les menaces
 
